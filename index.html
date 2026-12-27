@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Monta de Novo — site conceito, não oficial. A ideia, as fontes e o teste "sem ler" estão em ../BRIEF.md -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monta de Novo — site conceito sobre as peças LEGO®</title>
+<meta name="description" content="As mesmas peças viram foguete, castelo e submarino conforme você rola. Site conceito, não oficial.">
+<meta name="theme-color" content="#0a1030">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c4161c' d='M6 7h7v4h6V7h7v4h3v15H3V11h3z'/%3E%3C/svg%3E">
+<script>
+document.documentElement.classList.add("js");
+// a palavra parada só aparece se o 3D não vier: senão ela pisca antes de se montar
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("espera"); setTimeout(function () { var r = document.documentElement; if (!r.classList.contains("vivo")) window.__tarde = true; r.classList.remove("espera"); }, 4000); }
+</script>
+<link rel="preload" href="fontes/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="cenario" aria-hidden="true"></canvas>
+<canvas id="pecas" aria-hidden="true"></canvas>
+<div class="frentes" aria-hidden="true">
+  <img class="frente" data-mundo="espaco" src="img/frente-espaco.webp" alt="">
+  <img class="frente" data-mundo="castelo" src="img/frente-castelo.webp" alt="">
+  <img class="frente" data-mundo="mar" src="img/frente-mar.webp" alt="">
+</div>
+
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#topo"><i aria-hidden="true"></i>Monta de Novo</a>
+  <div class="mundos">
+    <a href="#espaco" data-ir="espaco">Espaço</a>
+    <a href="#castelo" data-ir="castelo">Castelo</a>
+    <a href="#mar" data-ir="mar">Mar</a>
+  </div>
+  <a class="bloco bloco-p" href="https://www.lego.com.br/" target="_blank" rel="noopener">Site oficial</a>
+</nav>
+
+<main>
+<header class="cena topo" id="topo" data-obra-cena="palavra" data-mundo="espaco">
+  <img class="parado fundo" src="img/mundo-espaco.webp" alt="">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/parado-topo-celular.webp"><img class="parado solto" src="img/parado-topo.webp" alt="A palavra MONTA feita de peças de montar, com peças gigantes flutuando em volta"></picture>
+  <div class="topo-texto">
+    <h1>As mesmas peças. <br>Três mundos.</h1>
+    <p>De um estoque de <b data-total="estoque">388</b> peças saem um foguete, um castelo e um submarino. Role pra montar.</p>
+    <a class="bloco" href="https://www.lego.com.br/" target="_blank" rel="noopener">Conhecer no site oficial</a>
+    <p class="aviso-topo">Site conceito, não oficial, sobre as peças LEGO®.</p>
+  </div>
+</header>
+
+<section class="cena capitulo" id="espaco" data-obra-cena="foguete" data-mundo="espaco">
+  <img class="parado fundo" src="img/mundo-espaco.webp" alt="" loading="lazy">
+  <img class="parado peca" data-inteiro src="img/parado-foguete.webp" alt="Foguete branco, vermelho e azul feito de peças de montar" loading="lazy">
+  <div class="passo"><article class="folha">
+    <h2>Primeiro, um foguete.</h2>
+    <p><b data-total="foguete">145</b> peças encaixam de baixo pra cima. As que sobram ficam em órbita, esperando a vez.</p>
+    <ul class="lista" aria-label="Algumas das peças usadas"><li><img src="img/peca-t42-branco.webp" alt="Peça 2x4 branca" loading="lazy">20×</li><li><img src="img/peca-r2-branco.webp" alt="Peça redonda branca" loading="lazy">16×</li><li><img src="img/peca-cone2-vermelho.webp" alt="Cone pequeno vermelho" loading="lazy">9×</li><li><img src="img/peca-cone4-vermelho.webp" alt="Cone grande vermelho" loading="lazy">1×</li></ul>
+  </article></div>
+  <div class="passo"><article class="folha">
+    <h3>O que segura é o encaixe.</h3>
+    <p>Pinos em cima, tubos embaixo. O pedido de patente dessa ideia é de 28 de janeiro de 1958.</p>
+    <a class="fonte" href="https://www.lego.com/pt-br/history/articles/d-the-stud-and-tube-principle" target="_blank" rel="noopener">Ler a história no site da LEGO®</a>
+  </article></div>
+</section>
+
+<section class="cena capitulo inverte" id="castelo" data-obra-cena="castelo" data-mundo="castelo">
+  <img class="parado fundo" src="img/mundo-castelo.webp" alt="" loading="lazy">
+  <img class="parado peca" data-inteiro src="img/parado-castelo.webp" alt="Castelo de torres brancas e telhados vermelhos feito das mesmas peças" loading="lazy">
+  <div class="passo"><article class="folha">
+    <h2>Solta tudo. <br>Agora é castelo.</h2>
+    <p><b data-total="castelo">218</b> peças, quatro torres e um portão azul. Tudo sai do mesmo estoque.</p>
+    <ul class="lista" aria-label="Algumas das peças usadas"><li><img src="img/peca-t42-branco.webp" alt="Peça 2x4 branca" loading="lazy">60×</li><li><img src="img/peca-t42-amarelo.webp" alt="Peça 2x4 amarela" loading="lazy">30×</li><li><img src="img/peca-p44-cinza.webp" alt="Placa 4x4 cinza" loading="lazy">20×</li><li><img src="img/peca-cone4-vermelho.webp" alt="Cone grande vermelho" loading="lazy">4×</li></ul>
+  </article></div>
+  <div class="passo"><article class="folha">
+    <h3>O bico do foguete virou telhado.</h3>
+    <p>É a mesma peça, em outra história. Quem monta decide o que ela é.</p>
+  </article></div>
+</section>
+
+<section class="cena capitulo" id="mar" data-obra-cena="submarino" data-mundo="mar">
+  <img class="parado fundo" src="img/mundo-mar.webp" alt="" loading="lazy">
+  <img class="parado peca" data-inteiro src="img/parado-submarino.webp" alt="Submarino amarelo e vermelho feito das mesmas peças" loading="lazy">
+  <div class="passo"><article class="folha">
+    <h2>Solta de novo. <br>Mergulha.</h2>
+    <p><b data-total="submarino">156</b> peças, com cabine de vidro, lemes e hélice.</p>
+    <ul class="lista" aria-label="Algumas das peças usadas"><li><img src="img/peca-t42-amarelo.webp" alt="Peça 2x4 amarela" loading="lazy">24×</li><li><img src="img/peca-i2-vermelho.webp" alt="Peça inclinada vermelha" loading="lazy">16×</li><li><img src="img/peca-i2-amarelo.webp" alt="Peça inclinada amarela" loading="lazy">14×</li><li><img src="img/peca-cone4-vermelho.webp" alt="Cone grande vermelho" loading="lazy">1×</li></ul>
+  </article></div>
+  <div class="passo"><article class="folha">
+    <h3>As janelas do foguete agora estão no submarino.</h3>
+    <p>Três mundos depois, nenhuma peça foi embora. Dá pra continuar.</p>
+  </article></div>
+</section>
+
+<section class="cena encaixe" id="encaixe" data-obra-cena="encaixe" data-mundo="amarelo">
+  <img class="parado peca" data-inteiro src="img/parado-encaixe.webp" alt="Seis peças 2x4 empilhadas" loading="lazy">
+  <div class="conta">
+    <h2><span>Seis peças 2x4 combinam de</span> <strong>915.103.765</strong> <span>jeitos diferentes.</span></h2>
+    <p>E isso são só seis. <a href="https://www.lego.com/pt-br/history/articles/d-the-stud-and-tube-principle" target="_blank" rel="noopener">Conta publicada pela LEGO®</a></p>
+  </div>
+</section>
+
+<section class="cena fecho" id="fecho" data-obra-cena="gigante" data-mundo="vermelho">
+  <img class="parado fundo f-espaco" src="img/mundo-espaco.webp" alt="" loading="lazy"><img class="parado fundo f-castelo" src="img/mundo-castelo.webp" alt="" loading="lazy"><img class="parado fundo f-mar" src="img/mundo-mar.webp" alt="" loading="lazy">
+  <h2>Tudo volta a ser peça. <br>E agora, o que você monta?</h2>
+  <div class="fecho-palco"><img class="parado parado-peca" data-inteiro src="img/parado-gigante.webp" alt="Uma peça 2x4 gigante feita com peças do mesmo estoque" loading="lazy"></div>
+  <div class="fecho-pe">
+    <div class="escolhas" role="group" aria-label="Escolha o que montar">
+      <button type="button" data-obra="foguete" data-mundo="espaco" data-alt="Foguete feito de peças" aria-pressed="false"><img src="img/parado-foguete.webp" alt="" loading="lazy">Foguete</button>
+      <button type="button" data-obra="castelo" data-mundo="castelo" data-alt="Castelo feito de peças" aria-pressed="false"><img src="img/parado-castelo.webp" alt="" loading="lazy">Castelo</button>
+      <button type="button" data-obra="submarino" data-mundo="mar" data-alt="Submarino feito de peças" aria-pressed="false"><img src="img/parado-submarino.webp" alt="" loading="lazy">Submarino</button>
+      <button type="button" data-obra="gigante" data-mundo="vermelho" data-alt="Uma peça 2x4 gigante feita com peças do mesmo estoque" aria-pressed="true"><img src="img/parado-gigante.webp" alt="" loading="lazy">Peça</button>
+    </div>
+    <a class="bloco" href="https://www.lego.com.br/" target="_blank" rel="noopener">Conhecer no site oficial</a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p class="rodape-nome">Monta de Novo</p>
+  <p>Site conceito, não oficial, feito para demonstração. LEGO® é uma marca do Grupo LEGO, que não patrocina, autoriza nem endossa este site. As construções são originais e não reproduzem conjuntos à venda. Peças, construções e cenários foram modelados em 3D para esta página.</p>
+</footer>
+
+<div class="placar" aria-hidden="true"><span id="placar-nome">Foguete</span><b><span id="placar-num">0</span> de <span id="placar-tot">145</span> peças</b><i><i id="placar-barra"></i></i></div>
+<script src="app.js" defer></script>
+</body>
+</html>
